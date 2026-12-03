@@ -1,0 +1,13 @@
+<div class="space-y-2">
+  @for (task of tasks(); track task.id) {
+    <app-task-item
+      [task]="task"
+      [showAssignee]="showAssignee()"
+      [assigneeName]="getAssigneeName(task.assigneeId)"
+      (taskStatusChange)="onTaskStatusChange(task.id, $event)"
+      (taskDelete)="onTaskDelete(task.id)"
+    ></app-task-item>
+  } @empty {
+    <p class="text-xs text-gray-400 italic py-2">Aucune tâche.</p>
+  }
+</div>

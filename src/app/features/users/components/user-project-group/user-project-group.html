@@ -1,0 +1,17 @@
+<div class="space-y-2">
+  <div class="flex items-center justify-between">
+    <h4 class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+      {{ projectName() }}
+    </h4>
+    <span class="text-xs text-gray-400">
+      {{ tasks().length }} {{ tasks().length > 1 ? 'tâches' : 'tâche' }}
+    </span>
+  </div>
+
+  <app-task-list
+    [tasks]="tasks()"
+    [showAssignee]="false"
+    (taskStatusChange)="onTaskStatusChange($event)"
+    (taskDelete)="onTaskDelete($event)"
+  ></app-task-list>
+</div>

@@ -1,0 +1,82 @@
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="w-full max-w-md">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Rechercher un projet..."
+        class="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+      />
+    </div>
+
+    <!-- Filtre de tâches (Bonus) -->
+    <div class="inline-flex rounded-lg bg-white border border-gray-200 p-1">
+      <button
+        type="button"
+        (click)="setTaskFilter('all')"
+        class="px-3 py-1 text-xs font-medium rounded-md transition cursor-pointer"
+        [ngClass]="
+          taskStatusFilter() === 'all'
+            ? 'bg-blue-600 text-white'
+            : 'text-gray-600 hover:text-gray-900'
+        "
+      >
+        Toutes
+      </button>
+      <button
+        type="button"
+        (click)="setTaskFilter('En cours')"
+        class="px-3 py-1 text-xs font-medium rounded-md transition cursor-pointer"
+        [ngClass]="
+          taskStatusFilter() === 'En cours'
+            ? 'bg-blue-600 text-white'
+            : 'text-gray-600 hover:text-gray-900'
+        "
+      >
+        En cours
+      </button>
+      <button
+        type="button"
+        (click)="setTaskFilter('Terminé')"
+        class="px-3 py-1 text-xs font-medium rounded-md transition cursor-pointer"
+        [ngClass]="
+          taskStatusFilter() === 'Terminé'
+            ? 'bg-blue-600 text-white'
+            : 'text-gray-600 hover:text-gray-900'
+        "
+      >
+        Terminées
+      </button>
+    </div>
+  </div>
+
+  @if (selectedProject(); as selected) {
+    <div class="p-4 bg-blue-50 border border-blue-200 text-blue-900 text-sm rounded-lg flex items-center justify-between">
+      <span>Projet sélectionné : <strong>{{ selected.name }}</strong></span>
+      <button
+        type="button"
+        (click)="selectedProjectId.set(null)"
+        class="text-xs font-medium text-blue-700 hover:underline cursor-pointer"
+      >
+        Fermer
+      </button>
+    </div>
+  }
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+    @for (project of filteredProjects(); track project.id) {
+      <app-project-card
+        [project]="project"
+        [users]="users()"
+        [taskStatusFilter]="taskStatusFilter()"
+        (projectSelected)="onProjectSelected($event)"
+        (taskStatusChange)="onTaskStatusChange($event)"
+        (taskDelete)="onTaskDelete($event)"
+      ></app-project-card>
+    } @empty {
+      <div class="col-span-full">
+        <app-empty-state message="Aucun projet ne correspond à votre recherche."></app-empty-state>
+      </div>
+    }
+  </div>
+</div>

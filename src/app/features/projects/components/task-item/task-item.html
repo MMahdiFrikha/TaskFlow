@@ -1,0 +1,86 @@
+<div
+  appHighlight
+  appOverdue
+  [dueDate]="task().dueDate"
+  [done]="task().status === 'Terminé'"
+  class="rounded-r-lg border border-gray-200 border-l-4 p-3 space-y-2 transition-colors"
+  [ngClass]="getStatusBorderClass(task().status)"
+>
+  <div class="flex items-start justify-between gap-3">
+    <div class="space-y-1 min-w-0">
+      <p class="text-sm font-medium text-gray-800">{{ task().title }}</p>
+
+      @if (task().description; as desc) {
+        <p
+          [appTooltip]="desc"
+          class="text-xs text-gray-500 inline-block cursor-help"
+        >
+          {{ desc | truncate:40 }}
+        </p>
+      }
+
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        <span
+          class="inline-flex items-center gap-1.5 font-medium"
+          [ngStyle]="{ color: deadlineColor() }"
+        >
+          <span
+            class="w-1.5 h-1.5 rounded-full shrink-0"
+            [ngStyle]="{ 'background-color': deadlineColor() }"
+          ></span>
+          @if (task().dueDate; as date) {
+            <span>{{ date | date:'dd/MM/yyyy' }} · {{ date | deadline }}</span>
+          } @else {
+            <span class="italic">Aucune échéance</span>
+          }
+        </span>
+
+        @if (showAssignee()) {
+          <span class="text-gray-300">|</span>
+          @if (assigneeName(); as name) {
+            <span class="inline-flex items-center gap-1 text-gray-600">
+              <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold inline-flex items-center justify-center">
+                {{ name | initials }}
+              </span>
+              <span>{{ name }}</span>
+            </span>
+          } @else {
+            <span class="italic text-gray-400">Non assignée</span>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <span
+        class="text-xs font-medium px-2 py-0.5 rounded border"
+        [ngClass]="getPriorityClass(task().priority)"
+      >
+        @switch (task().priority) {
+          @case ('Haute') { ▲ Haute }
+          @case ('Moyenne') { ● Moyenne }
+          @default { ▼ Basse }
+        }
+      </span>
+
+      <app-task-status-badge [status]="task().status"></app-task-status-badge>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-end gap-2 pt-1 border-t border-gray-100">
+    <button
+      type="button"
+      (click)="cycleStatus()"
+      class="px-2.5 py-1 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-md transition cursor-pointer"
+    >
+      Changer statut
+    </button>
+    <button
+      type="button"
+      (click)="deleteTask()"
+      class="px-2.5 py-1 text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-md transition cursor-pointer"
+    >
+      Supprimer
+    </button>
+  </div>
+</div>

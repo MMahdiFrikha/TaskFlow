@@ -1,0 +1,67 @@
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 space-y-5">
+  <!-- En-tête utilisateur : Avatar initiales + Nom (titlecase) + Email (lowercase) + Badge Actif/Inactif -->
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div
+        class="w-11 h-11 rounded-full text-white flex items-center justify-center font-bold text-sm shrink-0"
+        [ngStyle]="{ 'background-color': avatarColor }"
+      >
+        {{ user().name | initials }}
+      </div>
+
+      <div class="min-w-0">
+        <h3 class="text-base font-semibold text-gray-900 truncate">
+          {{ user().name | titlecase }}
+        </h3>
+        <p class="text-xs text-gray-500 truncate">
+          {{ user().email | lowercase }}
+        </p>
+        <span class="text-xs font-medium text-gray-600">
+          {{ user().role }}
+        </span>
+      </div>
+    </div>
+
+    <span
+      class="text-xs font-semibold px-2.5 py-1 rounded-full border shrink-0"
+      [ngClass]="
+        user().active
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : 'bg-gray-100 text-gray-500 border-gray-200'
+      "
+    >
+      {{ user().active ? 'Actif' : 'Inactif' }}
+    </span>
+  </div>
+
+  <!-- Compteurs de tâches -->
+  <div class="grid grid-cols-3 gap-2 text-center bg-gray-50 rounded-lg p-3">
+    <div>
+      <p class="text-lg font-bold text-amber-600">{{ todoCount() }}</p>
+      <p class="text-xs text-gray-500">À faire</p>
+    </div>
+    <div>
+      <p class="text-lg font-bold text-blue-600">{{ inProgressCount() }}</p>
+      <p class="text-xs text-gray-500">En cours</p>
+    </div>
+    <div>
+      <p class="text-lg font-bold text-emerald-600">{{ doneCount() }}</p>
+      <p class="text-xs text-gray-500">Terminées</p>
+    </div>
+  </div>
+
+  <!-- Tâches regroupées par projet -->
+  <div class="space-y-4 border-t border-gray-100 pt-4">
+    @for (group of projectGroups(); track group.project.id) {
+      <app-user-project-group
+        [projectId]="group.project.id"
+        [projectName]="group.project.name"
+        [tasks]="group.tasks"
+        (taskStatusChange)="onTaskStatusChange($event)"
+        (taskDelete)="onTaskDelete($event)"
+      ></app-user-project-group>
+    } @empty {
+      <app-empty-state message="Aucune tâche assignée"></app-empty-state>
+    }
+  </div>
+</div>

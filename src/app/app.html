@@ -1,20 +1,19 @@
-<main class="min-h-screen bg-slate-100 p-6 sm:p-8 space-y-10">
-  <!-- Projects Section -->
-  <section>
-    <app-project-list></app-project-list>
-  </section>
-
-  <!-- Team Members Section -->
-  <section class="border-t border-gray-200 pt-8">
-    <div class="mb-4">
-      <h2 class="text-lg font-bold text-gray-900 tracking-tight">Membres de l'équipe</h2>
-      <p class="text-xs text-gray-500">Collaborateurs assignés aux différents projets</p>
+<div class="min-h-screen bg-slate-100">
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <h1 class="text-xl font-bold text-gray-900">{{ title }}</h1>
+      <app-view-toggle
+        [activeView]="activeView()"
+        (viewChange)="onViewChange($event)"
+      ></app-view-toggle>
     </div>
+  </header>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-      @for (user of users(); track user.id) {
-        <app-user-card [user]="user"></app-user-card>
-      }
-    </div>
-  </section>
-</main>
+  <main class="max-w-7xl mx-auto p-6">
+    @if (activeView() === 'tasks') {
+      <app-project-list></app-project-list>
+    } @else {
+      <app-user-list></app-user-list>
+    }
+  </main>
+</div>
