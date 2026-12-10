@@ -1,11 +1,12 @@
 import { Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Task } from '../../../projects/models/task.model';
 import { TaskList, TaskStatusChangeEvent } from '../../../projects/components/task-list/task-list';
 
 @Component({
   selector: 'app-user-project-group',
   standalone: true,
-  imports: [TaskList],
+  imports: [RouterLink, TaskList],
   templateUrl: './user-project-group.html'
 })
 export class UserProjectGroup {

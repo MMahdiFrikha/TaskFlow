@@ -1,19 +1,166 @@
-<div class="min-h-screen bg-slate-100">
-  <header class="bg-white border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <h1 class="text-xl font-bold text-gray-900">{{ title }}</h1>
-      <app-view-toggle
-        [activeView]="activeView()"
-        (viewChange)="onViewChange($event)"
-      ></app-view-toggle>
+<div class="min-h-screen w-full bg-slate-100 dark:bg-slate-950 text-gray-900 dark:text-slate-100 transition-colors">
+  <!-- Barre de chargement de navigation -->
+  @if (isNavigating()) {
+    <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-blue-600/20 overflow-hidden">
+      <div class="h-full w-1/2 bg-blue-600 animate-pulse"></div>
+    </div>
+  }
+
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-gray-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-6">
+        <a routerLink="/projects" class="flex items-center gap-2.5 group">
+          <!-- TaskFlow Logo -->
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="header-tf-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#4f46e5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#header-tf-bg)"/>
+            <path d="M18 22h18" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M18 33h11" stroke="#bfdbfe" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M18 44h8" stroke="#93c5fd" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M33 38l5.5 5.5L49 31" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+            {{ title }}
+          </span>
+        </a>
+
+        <!-- Navigation principale (TP 7) -->
+        <nav class="flex flex-wrap items-center gap-1.5">
+          <a
+            routerLink="/projects"
+            routerLinkActive="bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-transparent text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition"
+          >
+            Projets
+          </a>
+
+          <a
+            routerLink="/users"
+            routerLinkActive="bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-transparent text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition"
+          >
+            Utilisateurs
+          </a>
+
+          <a
+            routerLink="/favorites"
+            routerLinkActive="bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-transparent text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-500 fill-current" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <span>Favoris ({{ favoritesService.count() }})</span>
+          </a>
+
+          <a
+            routerLink="/admin"
+            routerLinkActive="bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-transparent text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition"
+          >
+            Admin
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <!-- Bouton bascule AuthService.isAdmin (TP 7 Partie 6) -->
+        <button
+          type="button"
+          (click)="toggleAdminMode()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer"
+          [ngClass]="
+            authService.isAdmin()
+              ? 'bg-purple-600 text-white border-purple-600 hover:bg-purple-700'
+              : 'bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:bg-gray-200 dark:hover:bg-slate-700'
+          "
+        >
+          <span>Admin : {{ authService.isAdmin() ? 'ON' : 'OFF' }}</span>
+        </button>
+
+        <!-- Bouton ThemeService -->
+        <button
+          type="button"
+          (click)="themeService.toggle()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition cursor-pointer bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-100 border-gray-200 dark:border-slate-700 hover:bg-gray-200 dark:hover:bg-slate-700"
+        >
+          @if (themeService.isDark()) {
+            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+            </svg>
+            <span>Clair</span>
+          } @else {
+            <svg class="w-4 h-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+            </svg>
+            <span>Sombre</span>
+          }
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto p-6">
-    @if (activeView() === 'tasks') {
-      <app-project-list></app-project-list>
-    } @else {
-      <app-user-list></app-user-list>
-    }
+  <main class="max-w-7xl mx-auto p-6 flex flex-col xl:flex-row gap-6 items-start">
+    <div class="flex-1 min-w-0 w-full">
+      <router-outlet></router-outlet>
+    </div>
+
+    <!-- Barre latérale : Projets récemment consultés -->
+    <aside class="w-full xl:w-64 shrink-0 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 shadow-sm p-4 space-y-3">
+      <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
+        Projets récents ({{ recentProjectsService.recentProjects().length }}/5)
+      </h2>
+
+      @for (recent of recentProjectsService.recentProjects(); track recent.id) {
+        <a
+          [routerLink]="['/projects', recent.id]"
+          class="block p-2.5 rounded-lg bg-gray-50 dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-slate-800 border border-gray-100 dark:border-slate-700/70 transition"
+        >
+          <p class="text-xs font-semibold text-gray-800 dark:text-slate-100 truncate">{{ recent.name }}</p>
+          <p class="text-[11px] text-gray-500 dark:text-slate-400">
+            {{ recent.status }} · {{ recent.tasks.length }} tâche(s)
+          </p>
+        </a>
+      } @empty {
+        <p class="text-xs text-gray-400 dark:text-slate-500 italic">
+          Ouvrez ou sélectionnez un projet pour l’afficher ici.
+        </p>
+      }
+    </aside>
   </main>
+
+  <!-- Dialogue de confirmation global -->
+  <app-confirm-dialog></app-confirm-dialog>
+
+  <!-- Notification toast avec bouton Annuler (Undo) -->
+  @if (notificationService.notification(); as toast) {
+    <div class="fixed bottom-5 right-5 z-50 px-4 py-2.5 bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 text-xs font-medium rounded-xl shadow-2xl flex items-center gap-3 max-w-md">
+      <span class="truncate">{{ toast.message }}</span>
+
+      @if (toast.actionLabel && toast.onAction) {
+        <button
+          type="button"
+          (click)="notificationService.triggerAction()"
+          class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-md transition cursor-pointer shrink-0"
+        >
+          {{ toast.actionLabel }}
+        </button>
+      }
+
+      <button
+        type="button"
+        (click)="notificationService.clear()"
+        class="text-slate-400 hover:text-white cursor-pointer shrink-0"
+        aria-label="Fermer la notification"
+      >
+        ✕
+      </button>
+    </div>
+  }
 </div>

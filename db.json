@@ -1,0 +1,401 @@
+{
+  "projects": [
+    {
+      "id": 2,
+      "name": "Application mobile",
+      "description": "Version mobile de TaskFlow.",
+      "status": "En cours",
+      "startDate": "2026-08-15",
+      "budget": 24500,
+      "tasks": [
+        {
+          "id": 6,
+          "title": "Choix de la stack",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 1,
+          "dueDate": "2026-09-15"
+        },
+        {
+          "id": 7,
+          "title": "Authentification",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 2,
+          "dueDate": "2026-10-25",
+          "description": "Mettre en place l’authentification des utilisateurs sur l’application mobile avec gestion de la session."
+        },
+        {
+          "id": 8,
+          "title": "Écran de profil",
+          "priority": "Moyenne",
+          "status": "En attente",
+          "assigneeId": 1,
+          "dueDate": "2026-10-01"
+        },
+        {
+          "id": 9,
+          "title": "Notifications push",
+          "priority": "Basse",
+          "status": "Terminé"
+        },
+        {
+          "id": 30,
+          "title": "dveve",
+          "priority": "Moyenne",
+          "status": "Terminé",
+          "dueDate": "2026-12-19",
+          "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Migration base de données",
+      "description": "Passage vers un nouveau serveur.",
+      "status": "En cours",
+      "startDate": "2026-07-01",
+      "budget": 8000,
+      "tasks": [
+        {
+          "id": 10,
+          "title": "Audit du schéma",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 2,
+          "dueDate": "2026-09-05"
+        },
+        {
+          "id": 11,
+          "title": "Script de migration",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 2,
+          "dueDate": "2026-09-25"
+        },
+        {
+          "id": 12,
+          "title": "Validation des données",
+          "priority": "Moyenne",
+          "status": "En cours",
+          "assigneeId": 3,
+          "dueDate": "2026-10-20",
+          "description": "Vérifier la cohérence des données migrées en comparant les volumes et les contenus avec l’ancien serveur."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Portail Client B2B",
+      "description": "Espace dédié au suivi des commandes, factures et tickets support pour les clients professionnels.",
+      "status": "En cours",
+      "startDate": "2026-10-10",
+      "budget": 32000,
+      "tasks": [
+        {
+          "id": 13,
+          "title": "Tableau de bord commandes",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 5,
+          "dueDate": "2026-11-10",
+          "description": "Concevoir la vue principale récapitulant les commandes en cours, livrées et annulées avec filtres rapides."
+        },
+        {
+          "id": 14,
+          "title": "Export PDF des factures",
+          "priority": "Haute",
+          "status": "En cours",
+          "assigneeId": 5,
+          "dueDate": "2026-12-04",
+          "description": "Générer des factures PDF conformes incluant la TVA tunisienne et le timbre fiscal."
+        },
+        {
+          "id": 15,
+          "title": "Système de tickets support",
+          "priority": "Moyenne",
+          "status": "En cours",
+          "assigneeId": 6,
+          "dueDate": "2026-12-12",
+          "description": "Permettre aux clients d’ouvrir un ticket et suivre les réponses de l’équipe."
+        },
+        {
+          "id": 16,
+          "title": "Tests d’acceptation client",
+          "priority": "Moyenne",
+          "status": "En attente",
+          "assigneeId": 8,
+          "dueDate": "2026-12-20"
+        },
+        {
+          "id": 17,
+          "title": "Guide d’utilisation portail",
+          "priority": "Basse",
+          "status": "En attente",
+          "assigneeId": 7,
+          "dueDate": "2026-12-28",
+          "description": "Rédiger le manuel utilisateur."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Plateforme E-Learning",
+      "description": "Application de formation en ligne avec modules vidéo, quiz interactifs et attestations.",
+      "status": "En cours",
+      "startDate": "2026-09-15",
+      "budget": 42000,
+      "tasks": [
+        {
+          "id": 18,
+          "title": "Lecteur vidéo adaptatif",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 6,
+          "dueDate": "2026-10-28",
+          "description": "Intégrer un lecteur vidéo supportant le streaming adaptatif et la reprise automatique de lecture."
+        },
+        {
+          "id": 19,
+          "title": "Moteur de quiz chronométrés",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 5,
+          "dueDate": "2026-11-18",
+          "description": "Implémenter les questions à choix multiples, le calcul du score final et la correction détaillée."
+        },
+        {
+          "id": 20,
+          "title": "Génération des certificats",
+          "priority": "Moyenne",
+          "status": "En cours",
+          "assigneeId": 9,
+          "dueDate": "2026-12-05",
+          "description": "Créer un modèle d’attestation personnalisée téléchargeable dès validation du parcours."
+        },
+        {
+          "id": 21,
+          "title": "Suivi de progression formateur",
+          "priority": "Basse",
+          "status": "En attente",
+          "assigneeId": 10,
+          "dueDate": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Refonte API Paiement",
+      "description": "Intégration sécurisée des paiements par carte bancaire et portefeuille électronique.",
+      "status": "Terminé",
+      "startDate": "2026-06-01",
+      "budget": 18500,
+      "tasks": [
+        {
+          "id": 22,
+          "title": "Connecteur passerelle bancaire",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 5,
+          "dueDate": "2026-07-15",
+          "description": "Implémenter les appels sécurisés vers la passerelle de paiement avec gestion des webhooks de confirmation."
+        },
+        {
+          "id": 23,
+          "title": "Journalisation des transactions",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 6,
+          "dueDate": "2026-08-05"
+        },
+        {
+          "id": 24,
+          "title": "Tests de charge et sécurité",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 8,
+          "dueDate": "2026-08-25",
+          "description": "Simuler les pics de trafic et vérifier la résistance aux tentatives de double débit."
+        },
+        {
+          "id": 25,
+          "title": "Mise en production",
+          "priority": "Moyenne",
+          "status": "Terminé",
+          "assigneeId": 7,
+          "dueDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Système de Design UI",
+      "description": "Bibliothèque de composants Angular partagés et charte graphique unifiée.",
+      "status": "En cours",
+      "startDate": "2026-11-01",
+      "budget": 12000,
+      "tasks": [
+        {
+          "id": 26,
+          "title": "Palette de couleurs et typographie",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 9,
+          "dueDate": "2026-11-12",
+          "description": "Définir les tokens de couleurs clairs et sombres ainsi que la hiérarchie typographique."
+        },
+        {
+          "id": 27,
+          "title": "Composants boutons et formulaires",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 6,
+          "dueDate": "2026-12-06",
+          "description": "Développer les champs texte, listes déroulantes et boutons accessibles au clavier."
+        },
+        {
+          "id": 28,
+          "title": "Modales et notifications",
+          "priority": "Moyenne",
+          "status": "Terminé",
+          "assigneeId": 9,
+          "dueDate": "2026-12-15"
+        },
+        {
+          "id": 29,
+          "title": "Tests d’accessibilité WCAG",
+          "priority": "Moyenne",
+          "status": "En attente",
+          "assigneeId": 8,
+          "dueDate": "2026-12-22",
+          "description": "Vérifier les contrastes et la navigation lecteur d’écran sur chaque composant."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "vefef",
+      "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "status": "En cours",
+      "startDate": "2026-09-01",
+      "budget": 5555,
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Maquettes de l’accueil",
+          "priority": "Haute",
+          "status": "Terminé",
+          "assigneeId": 1,
+          "dueDate": "2026-09-10",
+          "description": "Créer les maquettes haute fidélité de la page d’accueil pour validation par le client avant l’intégration."
+        },
+        {
+          "id": 2,
+          "title": "Intégration du header",
+          "priority": "Moyenne",
+          "status": "Terminé",
+          "assigneeId": 1,
+          "dueDate": "2026-09-20"
+        },
+        {
+          "id": 3,
+          "title": "Formulaire de contact",
+          "priority": "Moyenne",
+          "status": "Terminé",
+          "assigneeId": 1,
+          "dueDate": "2026-10-02",
+          "description": "Développer le formulaire de contact avec validation des champs et envoi de la demande vers l’équipe support."
+        },
+        {
+          "id": 4,
+          "title": "Optimisation des images",
+          "priority": "Basse",
+          "status": "En attente",
+          "assigneeId": 1,
+          "dueDate": "2026-10-30"
+        },
+        {
+          "id": 5,
+          "title": "Tests responsive",
+          "priority": "Haute",
+          "status": "En attente",
+          "assigneeId": 3,
+          "dueDate": "2026-11-15",
+          "description": "Tester l’affichage sur mobile et tablette."
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Amira Ben Salah",
+      "email": "Amira@TaskFlow.tn",
+      "role": "Développeur",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Youssef Trabelsi",
+      "email": "Youssef.Trabelsi@TaskFlow.tn",
+      "role": "Chef de projet",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Sarra Mansouri",
+      "email": "SARRA.MANSOURI@TASKFLOW.TN",
+      "role": "Designer",
+      "active": false
+    },
+    {
+      "id": 4,
+      "name": "karim",
+      "email": "Karim@TaskFlow.tn",
+      "role": "Testeur",
+      "active": true
+    },
+    {
+      "id": 5,
+      "name": "Mehdi Gharbi",
+      "email": "Mehdi.Gharbi@TaskFlow.tn",
+      "role": "Développeur",
+      "active": true
+    },
+    {
+      "id": 6,
+      "name": "Ines Kallel",
+      "email": "INES.KALLEL@taskflow.tn",
+      "role": "Développeur",
+      "active": true
+    },
+    {
+      "id": 7,
+      "name": "Nadia Bouazizi",
+      "email": "Nadia.Bouazizi@TaskFlow.tn",
+      "role": "Chef de projet",
+      "active": true
+    },
+    {
+      "id": 8,
+      "name": "Oussama Jlassi",
+      "email": "Oussama.Jlassi@TaskFlow.tn",
+      "role": "Testeur",
+      "active": true
+    },
+    {
+      "id": 9,
+      "name": "Lina Ben Amor",
+      "email": "Lina.BenAmor@TaskFlow.tn",
+      "role": "Designer",
+      "active": true
+    },
+    {
+      "id": 10,
+      "name": "rami",
+      "email": "RAMI.HADDAD@TASKFLOW.TN",
+      "role": "Développeur",
+      "active": false
+    }
+  ]
+}

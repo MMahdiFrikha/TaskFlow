@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { User, UserRole } from '../../models/user.model';
 import { Project } from '../../../projects/models/project.model';
 import { Task } from '../../../projects/models/task.model';
@@ -19,7 +20,7 @@ export interface ProjectTaskGroup {
 @Component({
   selector: 'app-user-card',
   standalone: true,
-  imports: [CommonModule, InitialsPipe, EmptyState, UserProjectGroup],
+  imports: [CommonModule, RouterLink, InitialsPipe, EmptyState, UserProjectGroup],
   templateUrl: './user-card.html'
 })
 export class UserCard {

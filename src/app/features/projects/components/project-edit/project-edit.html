@@ -1,0 +1,23 @@
+@if (loading()) {
+  <div class="p-6 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 text-sm text-gray-600 dark:text-slate-300">
+    Chargement du projet...
+  </div>
+} @else if (project(); as p) {
+  <app-project-form
+    [projectToEdit]="p"
+    [saving]="saving()"
+    [errorMessage]="errorMessage()"
+    (saveProject)="onSaveProject($event)"
+    (cancelForm)="onCancel()"
+  ></app-project-form>
+} @else {
+  <div class="p-8 text-center bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 space-y-3">
+    <p class="text-sm font-medium text-gray-700 dark:text-slate-200">Projet introuvable.</p>
+    <a
+      routerLink="/projects"
+      class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg"
+    >
+      Retour aux projets
+    </a>
+  </div>
+}

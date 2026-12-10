@@ -1,25 +1,57 @@
 <div class="space-y-6">
-  <div class="w-full max-w-md">
-    <input
-      type="text"
-      [(ngModel)]="searchTerm"
-      placeholder="Rechercher un utilisateur..."
-      class="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-    />
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="relative w-full max-w-md">
+      <svg class="w-4 h-4 text-gray-400 dark:text-slate-500 absolute left-3 top-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+      </svg>
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Rechercher un utilisateur..."
+        class="w-full pl-9 pr-4 py-2 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+      />
+    </div>
+
+    <span class="text-xs font-mono text-gray-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 px-2.5 py-1 rounded-md">
+      ProjectService id : {{ projectServiceId }}
+    </span>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-    @for (user of filteredUsers(); track user.id) {
-      <app-user-card
-        [user]="user"
-        [projects]="projects()"
-        (taskStatusChange)="onTaskStatusChange($event)"
-        (taskDelete)="onTaskDelete($event)"
-      ></app-user-card>
-    } @empty {
-      <div class="col-span-full">
-        <app-empty-state message="Aucun utilisateur ne correspond à votre recherche."></app-empty-state>
-      </div>
-    }
-  </div>
+  <!-- État de chargement -->
+  @if (loading()) {
+    <div class="p-4 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-lg text-sm text-gray-600 dark:text-slate-300">
+      Chargement des utilisateurs...
+    </div>
+  }
+
+  <!-- État d'erreur -->
+  @if (error(); as errorMsg) {
+    <div class="p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm rounded-lg flex items-center justify-between gap-4">
+      <span>{{ errorMsg }}</span>
+      <button
+        type="button"
+        (click)="reload()"
+        class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded-md cursor-pointer shrink-0"
+      >
+        Réessayer
+      </button>
+    </div>
+  }
+
+  @if (!loading()) {
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      @for (user of filteredUsers(); track user.id) {
+        <app-user-card
+          [user]="user"
+          [projects]="projects()"
+          (taskStatusChange)="onTaskStatusChange($event)"
+          (taskDelete)="onTaskDelete($event)"
+        ></app-user-card>
+      } @empty {
+        <div class="col-span-full">
+          <app-empty-state message="Aucun utilisateur ne correspond à votre recherche."></app-empty-state>
+        </div>
+      }
+    </div>
+  }
 </div>

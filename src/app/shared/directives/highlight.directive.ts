@@ -1,11 +1,13 @@
-import { Directive, ElementRef, HostListener, Renderer2, input } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Directive, ElementRef, HostListener, Renderer2, inject, input } from '@angular/core';
 
 @Directive({
   selector: '[appHighlight]',
   standalone: true
 })
 export class HighlightDirective {
-  highlightColor = input<string>('#f1f5f9', { alias: 'appHighlight' });
+  private document = inject(DOCUMENT);
+  highlightColor = input<string>('', { alias: 'appHighlight' });
   private originalColor = '';
 
   constructor(
@@ -16,7 +18,9 @@ export class HighlightDirective {
   @HostListener('mouseenter')
   onMouseEnter(): void {
     this.originalColor = this.el.nativeElement.style.backgroundColor;
-    const color = this.highlightColor() || '#f1f5f9';
+    const isDark = this.document.documentElement.classList.contains('dark');
+    const defaultColor = isDark ? 'rgba(148, 163, 184, 0.14)' : '#f1f5f9';
+    const color = this.highlightColor() || defaultColor;
     this.renderer.setStyle(this.el.nativeElement, 'backgroundColor', color);
   }
 

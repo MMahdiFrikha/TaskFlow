@@ -33,6 +33,6 @@ export class OverdueDirective {
 
   @HostBinding('class')
   get overdueClasses(): string {
-    return this.isOverdue() ? 'border-red-500 bg-red-50' : '';
+    return this.isOverdue() ? 'border-red-500 bg-red-50 dark:bg-red-950/40' : '';
   }
 }

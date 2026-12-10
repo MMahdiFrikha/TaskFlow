@@ -1,0 +1,117 @@
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm p-6 space-y-5">
+  <div>
+    <h3 class="text-base font-bold text-gray-900 dark:text-slate-100">
+      Commentaires ({{ comments().length }})
+    </h3>
+    <p class="text-xs text-gray-500 dark:text-slate-400">
+      Validation asynchrone sur l’email (vérifie les emails déjà enregistrés dans Utilisateurs).
+    </p>
+  </div>
+
+  <form [formGroup]="commentForm" (ngSubmit)="onSubmit()" novalidate class="space-y-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="space-y-1">
+        <label for="comment-author" class="block text-xs font-semibold text-gray-700 dark:text-slate-200">
+          Auteur <span class="text-red-500">*</span>
+        </label>
+        <input
+          id="comment-author"
+          type="text"
+          formControlName="author"
+          appShowError
+          placeholder="Votre nom"
+          class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-900 transition"
+        />
+        @if (authorCtrl.invalid && (authorCtrl.touched || authorCtrl.dirty)) {
+          <p class="text-xs text-red-600 dark:text-red-400">Le nom de l’auteur est obligatoire.</p>
+        }
+      </div>
+
+      <div class="space-y-1">
+        <label for="comment-email" class="block text-xs font-semibold text-gray-700 dark:text-slate-200">
+          Email <span class="text-red-500">*</span>
+        </label>
+        <input
+          id="comment-email"
+          type="email"
+          formControlName="email"
+          appShowError
+          placeholder="nom@exemple.com"
+          class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-900 transition"
+        />
+        @if (emailCtrl.pending) {
+          <p class="text-xs text-blue-600 dark:text-blue-400">Vérification asynchrone de l’email...</p>
+        }
+        @if (emailCtrl.invalid && (emailCtrl.touched || emailCtrl.dirty)) {
+          <div class="text-xs text-red-600 dark:text-red-400 space-y-0.5">
+            @if (emailCtrl.errors?.['required']) {
+              <p>L’adresse email est obligatoire.</p>
+            }
+            @if (emailCtrl.errors?.['email']) {
+              <p>Format d’adresse email invalide.</p>
+            }
+            @if (emailCtrl.errors?.['emailExists']) {
+              <p>Cet email correspond déjà à un utilisateur enregistré.</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="space-y-1">
+      <label for="comment-content" class="block text-xs font-semibold text-gray-700 dark:text-slate-200">
+        Commentaire <span class="text-red-500">*</span>
+      </label>
+      <textarea
+        id="comment-content"
+        rows="3"
+        formControlName="content"
+        appShowError
+        placeholder="Écrivez votre commentaire (10 caractères minimum)..."
+        class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-900 transition"
+      ></textarea>
+      @if (contentCtrl.invalid && (contentCtrl.touched || contentCtrl.dirty)) {
+        <div class="text-xs text-red-600 dark:text-red-400 space-y-0.5">
+          @if (contentCtrl.errors?.['required']) {
+            <p>Le commentaire est obligatoire.</p>
+          }
+          @if (contentCtrl.errors?.['minlength']) {
+            <p>Le commentaire doit contenir au moins 10 caractères.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="flex justify-end">
+      <button
+        type="submit"
+        [disabled]="commentForm.invalid || commentForm.pending"
+        class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition cursor-pointer disabled:bg-blue-300 dark:disabled:bg-blue-900/60 disabled:cursor-not-allowed"
+      >
+        @if (commentForm.pending) {
+          <span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+          <span>Validation...</span>
+        } @else {
+          <span>Ajouter commentaire</span>
+        }
+      </button>
+    </div>
+  </form>
+
+  @if (comments().length > 0) {
+    <div class="space-y-3 pt-3 border-t border-gray-100 dark:border-slate-800">
+      @for (comment of comments(); track comment.id) {
+        <div class="p-3.5 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-800 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-gray-900 dark:text-slate-100">
+              {{ comment.author }}
+              <span class="font-normal text-gray-500 dark:text-slate-400">({{ comment.email }})</span>
+            </span>
+            <span class="text-gray-400 dark:text-slate-500">{{ comment.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-slate-300 break-words">{{ comment.content }}</p>
+        </div>
+      }
+    </div>
+  }
+</div>

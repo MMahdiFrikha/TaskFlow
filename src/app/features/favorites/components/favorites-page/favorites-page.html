@@ -1,0 +1,36 @@
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h2 class="text-lg font-bold text-gray-900 dark:text-slate-100">
+        Projets favoris ({{ favoriteProjects().length }})
+      </h2>
+      <p class="text-xs text-gray-500 dark:text-slate-400">
+        Cliquez sur l’étoile d’un projet pour l’ajouter ou le retirer de vos favoris.
+      </p>
+    </div>
+
+    <a
+      routerLink="/projects"
+      class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-900 hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-slate-200 border border-gray-200 dark:border-slate-700 text-xs font-medium rounded-lg transition"
+    >
+      Parcourir tous les projets
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+    @for (project of favoriteProjects(); track project.id) {
+      <app-project-card
+        [project]="project"
+        [users]="users()"
+        (projectSelected)="onProjectSelected($event)"
+        (projectDeleted)="onProjectDeleted($event)"
+        (taskStatusChange)="onTaskStatusChange($event)"
+        (taskDelete)="onTaskDelete($event)"
+      ></app-project-card>
+    } @empty {
+      <div class="col-span-full">
+        <app-empty-state message="Aucun projet en favori pour le moment."></app-empty-state>
+      </div>
+    }
+  </div>
+</div>

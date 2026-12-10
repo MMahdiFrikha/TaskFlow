@@ -1,10 +1,38 @@
-<div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 flex flex-col justify-between h-full space-y-4">
-  <div class="space-y-4">
-    <!-- En-tête : Nom en majuscules + Statut -->
-    <div class="flex items-start justify-between gap-3">
-      <h3 class="text-base font-bold text-gray-900">
-        {{ project().name | uppercase }}
-      </h3>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 shadow-sm p-6 flex flex-col justify-between h-full space-y-4 overflow-hidden min-w-0 transition-colors">
+  <div class="space-y-4 min-w-0">
+    <!-- En-tête : Bouton Favori + Nom en majuscules + Statut -->
+    <div class="flex items-start justify-between gap-3 min-w-0">
+      <div class="flex items-start gap-2 min-w-0 flex-1">
+        <button
+          type="button"
+          (click)="toggleFavorite()"
+          [attr.aria-label]="favoritesService.isFavorite(project().id) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+          class="mt-0.5 transition cursor-pointer shrink-0"
+          [ngClass]="
+            favoritesService.isFavorite(project().id)
+              ? 'text-amber-500 hover:text-amber-600'
+              : 'text-gray-300 dark:text-slate-600 hover:text-amber-400'
+          "
+        >
+          @if (favoritesService.isFavorite(project().id)) {
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          } @else {
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          }
+        </button>
+
+        <a
+          [routerLink]="['/projects', project().id]"
+          class="text-base font-bold text-gray-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 truncate block transition"
+        >
+          {{ project().name | uppercase }}
+        </a>
+      </div>
+
       <span
         class="text-xs font-semibold px-2.5 py-1 rounded-full border shrink-0"
         [ngClass]="getStatusBadgeClass(project().status)"
@@ -13,43 +41,46 @@
       </span>
     </div>
 
-    <!-- Description -->
-    <p class="text-sm text-gray-600">
+    <!-- Description tronquée proprement avec ... pour ne jamais déborder -->
+    <p
+      [title]="project().description"
+      class="text-sm text-gray-600 dark:text-slate-300 truncate w-full"
+    >
       {{ project().description }}
     </p>
 
     <!-- Date de début & Budget -->
-    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
-      <span>Début : <strong class="text-gray-700">{{ project().startDate | date:'dd MMMM yyyy' }}</strong></span>
-      <span>Budget : <strong class="text-gray-700">{{ project().budget | currency:'TND':'code':'1.2-2' }}</strong></span>
+    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-slate-400">
+      <span>Début : <strong class="text-gray-700 dark:text-slate-200">{{ project().startDate | date:'dd MMMM yyyy' }}</strong></span>
+      <span>Budget : <strong class="text-gray-700 dark:text-slate-200">{{ project().budget | currency:'TND':'code':'1.2-2' }}</strong></span>
     </div>
 
     <!-- Message d'avancement (@if / @else if / @else) -->
     <div>
       @if (project().tasks.length === 0) {
-        <p class="text-xs font-medium text-gray-500">Aucune tâche pour le moment</p>
+        <p class="text-xs font-medium text-gray-500 dark:text-slate-400">Aucune tâche pour le moment</p>
       } @else if (completionRate() === 1) {
-        <p class="text-xs font-medium text-emerald-700">Projet terminé</p>
+        <p class="text-xs font-medium text-emerald-700 dark:text-emerald-400">Projet terminé</p>
       } @else if (completionRate() > 0) {
-        <p class="text-xs font-medium text-blue-700">En progression</p>
+        <p class="text-xs font-medium text-blue-700 dark:text-blue-400">En progression</p>
       } @else {
-        <p class="text-xs font-medium text-amber-700">Pas encore démarré</p>
+        <p class="text-xs font-medium text-amber-700 dark:text-amber-400">Pas encore démarré</p>
       }
     </div>
 
     <!-- Compteur terminées, taux de réalisation, coût moyen et barre de progression -->
     @if (project().tasks.length > 0) {
-      <div class="p-3 bg-gray-50 rounded-lg space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+      <div class="p-3 bg-gray-50 dark:bg-slate-800/60 rounded-lg space-y-2 border border-gray-100 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 dark:text-slate-300">
           <span>
             Terminées :
-            <strong class="text-gray-800">{{ completedTasksCount() }} / {{ project().tasks.length }}</strong>
+            <strong class="text-gray-800 dark:text-slate-100">{{ completedTasksCount() }} / {{ project().tasks.length }}</strong>
             ({{ completionRate() | percent:'1.0-0' }})
           </span>
-          <span>Coût moyen : <strong class="text-gray-800">{{ averageCostPerTask() | number:'1.0-0' }} TND</strong></span>
+          <span>Coût moyen : <strong class="text-gray-800 dark:text-slate-100">{{ averageCostPerTask() | number:'1.0-0' }} TND</strong></span>
         </div>
 
-        <div class="w-full bg-gray-200 rounded-full h-2">
+        <div class="w-full bg-gray-200 dark:bg-slate-700 rounded-full h-2">
           <div
             class="h-2 rounded-full transition-all duration-300"
             [ngStyle]="{
@@ -64,18 +95,32 @@
     <!-- Nombre de tâches par priorité (keyvalue) -->
     <div class="flex flex-wrap items-center gap-2 text-xs">
       @for (entry of taskCountByPriority() | keyvalue; track entry.key) {
-        <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 border border-gray-200">
+        <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-slate-300 border border-gray-200 dark:border-slate-700">
           {{ entry.key }} : <strong>{{ entry.value }}</strong>
         </span>
       }
     </div>
 
-    <!-- Les 3 premières tâches (slice) -->
-    <div class="border-t border-gray-100 pt-4 space-y-2">
-      <h4 class="text-xs font-semibold uppercase tracking-wide text-gray-400">
-        Tâches ({{ filteredTasks().length }})
-      </h4>
+    <!-- Section Tâches (aperçu 3 tâches + lien Ajouter une tâche vers route enfant) -->
+    <div class="border-t border-gray-100 dark:border-slate-800 pt-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h4 class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">
+          Tâches ({{ filteredTasks().length }})
+        </h4>
+
+        <a
+          [routerLink]="['/projects', project().id, 'tasks', 'new']"
+          class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-md transition"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Ajouter une tâche</span>
+        </a>
+      </div>
+
       <app-task-list
+        [projectId]="project().id"
         [tasks]="filteredTasks() | slice:0:3"
         [showAssignee]="true"
         [users]="users()"
@@ -85,14 +130,49 @@
     </div>
   </div>
 
-  <!-- Action -->
-  <div class="pt-4 border-t border-gray-100 flex justify-end">
-    <button
-      type="button"
-      (click)="selectProject()"
-      class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition cursor-pointer"
-    >
-      Sélectionner
-    </button>
+  <!-- Actions (TP 7 : liens Voir le détail et Modifier + bouton Supprimer + Sélectionner) -->
+  <div class="pt-4 border-t border-gray-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <a
+        [routerLink]="['/projects', project().id, 'edit']"
+        class="inline-flex items-center gap-1.5 px-3 py-2 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-medium rounded-lg transition"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Z" />
+        </svg>
+        <span>Modifier</span>
+      </a>
+
+      <button
+        type="button"
+        (click)="deleteProject()"
+        class="inline-flex items-center gap-1.5 px-3 py-2 bg-red-50 dark:bg-red-950/50 hover:bg-red-100 dark:hover:bg-red-950 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800 text-xs font-medium rounded-lg transition cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+        </svg>
+        <span>Supprimer</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a
+        [routerLink]="['/projects', project().id]"
+        class="inline-flex items-center gap-1 px-3 py-2 bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 text-xs font-medium rounded-lg transition"
+      >
+        <span>Voir le détail</span>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        (click)="selectProject()"
+        class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition cursor-pointer"
+      >
+        Sélectionner
+      </button>
+    </div>
   </div>
 </div>

@@ -28,5 +28,47 @@ export const USERS: User[] = [
     email: 'Karim@TaskFlow.tn',
     role: 'Testeur',
     active: true
+  },
+  {
+    id: 5,
+    name: 'Mehdi Gharbi',
+    email: 'Mehdi.Gharbi@TaskFlow.tn',
+    role: 'Développeur',
+    active: true
+  },
+  {
+    id: 6,
+    name: 'Ines Kallel',
+    email: 'INES.KALLEL@taskflow.tn',
+    role: 'Développeur',
+    active: true
+  },
+  {
+    id: 7,
+    name: 'Nadia Bouazizi',
+    email: 'Nadia.Bouazizi@TaskFlow.tn',
+    role: 'Chef de projet',
+    active: true
+  },
+  {
+    id: 8,
+    name: 'Oussama Jlassi',
+    email: 'Oussama.Jlassi@TaskFlow.tn',
+    role: 'Testeur',
+    active: true
+  },
+  {
+    id: 9,
+    name: 'Lina Ben Amor',
+    email: 'Lina.BenAmor@TaskFlow.tn',
+    role: 'Designer',
+    active: true
+  },
+  {
+    id: 10,
+    name: 'rami',
+    email: 'RAMI.HADDAD@TASKFLOW.TN',
+    role: 'Développeur',
+    active: false
   }
 ];

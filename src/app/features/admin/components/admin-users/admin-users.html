@@ -1,0 +1,55 @@
+<div class="space-y-5">
+  <div>
+    <a routerLink="/admin" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">
+      ← Retour au tableau de bord Admin
+    </a>
+    <h2 class="text-xl font-bold text-gray-900 dark:text-slate-100 mt-1">
+      Administration des utilisateurs ({{ users().length }})
+    </h2>
+  </div>
+
+  <div class="bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 shadow-sm overflow-x-auto">
+    <table class="w-full text-left text-xs">
+      <thead class="bg-gray-50 dark:bg-slate-800/70 text-gray-500 dark:text-slate-400 uppercase">
+        <tr>
+          <th class="px-4 py-3">ID</th>
+          <th class="px-4 py-3">Nom</th>
+          <th class="px-4 py-3">Email</th>
+          <th class="px-4 py-3">Rôle</th>
+          <th class="px-4 py-3">Statut</th>
+          <th class="px-4 py-3 text-right">Profil</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
+        @for (user of users(); track user.id) {
+          <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/40">
+            <td class="px-4 py-3 font-mono text-gray-500 dark:text-slate-400">#{{ user.id }}</td>
+            <td class="px-4 py-3 font-semibold text-gray-900 dark:text-slate-100">{{ user.name | titlecase }}</td>
+            <td class="px-4 py-3 text-gray-600 dark:text-slate-300">{{ user.email | lowercase }}</td>
+            <td class="px-4 py-3 text-gray-700 dark:text-slate-200">{{ user.role }}</td>
+            <td class="px-4 py-3">
+              <span
+                class="px-2 py-0.5 rounded-full border font-medium"
+                [ngClass]="
+                  user.active
+                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                    : 'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-slate-400 border-gray-200 dark:border-slate-700'
+                "
+              >
+                {{ user.active ? 'Actif' : 'Inactif' }}
+              </span>
+            </td>
+            <td class="px-4 py-3 text-right">
+              <a
+                [routerLink]="['/users', user.id]"
+                class="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+              >
+                Voir profil →
+              </a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

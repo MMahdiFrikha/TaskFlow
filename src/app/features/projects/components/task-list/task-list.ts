@@ -17,6 +17,7 @@ export interface TaskStatusChangeEvent {
 })
 export class TaskList {
   tasks = input.required<Task[]>();
+  projectId = input<number | null>(null);
   showAssignee = input<boolean>(true);
   users = input<User[]>([]);
 

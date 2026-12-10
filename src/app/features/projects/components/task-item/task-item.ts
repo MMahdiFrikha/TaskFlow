@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Task, TaskPriority, TaskStatus } from '../../models/task.model';
 import { TruncatePipe } from '../../../../shared/pipes/truncate.pipe';
 import { DeadlinePipe } from '../../../../shared/pipes/deadline.pipe';
@@ -14,6 +15,7 @@ import { TaskStatusBadge } from '../../../../shared/components/task-status-badge
   standalone: true,
   imports: [
     CommonModule,
+    RouterLink,
     TruncatePipe,
     DeadlinePipe,
     InitialsPipe,
@@ -27,6 +29,7 @@ import { TaskStatusBadge } from '../../../../shared/components/task-status-badge
 })
 export class TaskItem {
   task = input.required<Task>();
+  projectId = input<number | null>(null);
   showAssignee = input<boolean>(true);
   assigneeName = input<string | null>(null);
 
@@ -62,7 +65,7 @@ export class TaskItem {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    return target.getTime() < today.getTime() ? '#dc2626' : '#d97706';
+    return target.getTime() < today.getTime() ? '#ef4444' : '#f59e0b';
   });
 
   getStatusBorderClass(status: TaskStatus): string {
@@ -79,11 +82,11 @@ export class TaskItem {
   getPriorityClass(priority: TaskPriority): string {
     switch (priority) {
       case 'Haute':
-        return 'bg-red-50 text-red-700 border-red-200';
+        return 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800';
       case 'Moyenne':
-        return 'bg-orange-50 text-orange-700 border-orange-200';
+        return 'bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800';
       case 'Basse':
-        return 'bg-gray-50 text-gray-600 border-gray-200';
+        return 'bg-gray-50 dark:bg-slate-800 text-gray-600 dark:text-slate-300 border-gray-200 dark:border-slate-700';
     }
   }
 

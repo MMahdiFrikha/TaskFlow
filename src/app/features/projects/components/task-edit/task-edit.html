@@ -1,0 +1,10 @@
+@if (task(); as currentTask) {
+  <app-task-form
+    [projectName]="project()?.name ?? ''"
+    [taskToEdit]="currentTask"
+    [saving]="saving()"
+    [errorMessage]="errorMessage()"
+    (saveTask)="onSaveTask($event)"
+    (cancelForm)="onCancel()"
+  ></app-task-form>
+}

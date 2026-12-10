@@ -1,0 +1,7 @@
+<app-project-form
+  [projectToEdit]="null"
+  [saving]="saving()"
+  [errorMessage]="errorMessage()"
+  (saveProject)="onSaveProject($event)"
+  (cancelForm)="onCancel()"
+></app-project-form>

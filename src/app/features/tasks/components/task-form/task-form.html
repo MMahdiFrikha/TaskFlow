@@ -1,0 +1,244 @@
+<div
+  class="fixed inset-0 z-40 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+  (click)="onCancel()"
+>
+  <div
+    role="dialog"
+    aria-modal="true"
+    class="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-700 shadow-2xl p-6 space-y-4"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="flex items-start justify-between gap-3 border-b border-gray-100 dark:border-slate-800 pb-3">
+      <div>
+        <h3 class="text-base font-bold text-gray-900 dark:text-slate-100">
+          {{ isEditMode() ? 'Modifier la tâche' : 'Ajouter une tâche' }}
+          @if (projectName()) {
+            <span class="font-normal text-gray-500 dark:text-slate-400">— {{ projectName() }}</span>
+          }
+        </h3>
+        <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+          Formulaire Reactive Forms · <span class="text-red-500 font-semibold">*</span> Champs obligatoires
+        </p>
+      </div>
+
+      <button
+        type="button"
+        (click)="onCancel()"
+        class="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 transition cursor-pointer"
+        aria-label="Fermer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    @if (successMessage(); as msg) {
+      <div class="p-3 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-medium rounded-lg">
+        ✓ {{ msg }}
+      </div>
+    }
+
+    @if (errorMessage(); as err) {
+      <div class="p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-medium rounded-lg">
+        {{ err }}
+      </div>
+    }
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate class="space-y-4">
+      <!-- Erreur de validation de groupe -->
+      @if (taskForm.hasError('completedRequiresDueDate') && (statusCtrl.touched || dueDateCtrl.touched || taskForm.dirty)) {
+        <div class="p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-medium rounded-lg">
+          Une tâche ayant le statut « Terminé » doit obligatoirement avoir une date d’échéance.
+        </div>
+      }
+
+      <!-- Titre -->
+      <div class="space-y-1">
+        <label for="task-title" class="block text-xs font-semibold text-gray-700 dark:text-slate-200">
+          Titre <span class="text-red-500">*</span>
+        </label>
+        <div class="relative">
+          <input
+            id="task-title"
+            type="text"
+            formControlName="title"
+            placeholder="Ex : Développer la page d'accueil"
+            class="w-full px-3 py-2 bg-white dark:bg-slate-800 border rounded-lg text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 transition"
+            [ngClass]="{
+              'border-red-500 focus:ring-red-200 dark:focus:ring-red-900': isFieldInvalid('title'),
+              'border-emerald-500 focus:ring-emerald-200 dark:focus:ring-emerald-900': isFieldValid('title'),
+              'border-gray-300 dark:border-slate-700 focus:ring-blue-200 dark:focus:ring-blue-900 focus:border-blue-500': !isFieldInvalid('title') && !isFieldValid('title')
+            }"
+          />
+          @if (isFieldValid('title')) {
+            <span class="absolute right-3 top-2.5 text-xs font-bold text-emerald-500">✓</span>
+          }
+        </div>
+        @if (isFieldInvalid('title')) {
+          <div class="text-xs text-red-600 dark:text-red-400 space-y-0.5">
+            @if (titleCtrl.errors?.['required']) {
+              <p>Le titre de la tâche est obligatoire.</p>
+            }
+            @if (titleCtrl.errors?.['whitespaceOnly']) {
+              <p>Le titre ne peut pas contenir uniquement des espaces.</p>
+            }
+            @if (titleCtrl.errors?.['minlength']) {
+              <p>Le titre doit contenir au moins 3 caractères.</p>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Description -->
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <label for="task-description" class="block text-xs font-semibold text-gray-700 dark:text-slate-200">
+            Description <span class="text-gray-400 dark:text-slate-500 font-normal">(facultatif)</span>
+          </label>
+          <span
+            class="text-[11px]"
+            [ngClass]="descriptionLength > 200 ? 'text-red-500 font-semibold' : 'text-gray-400 dark:text-slate-500'"
+          >
+            {{ descriptionLength }} / 200
+          </span>
+        </div>
+        <textarea
+          id="task-description"
+          rows="3"
+          formControlName="description"
+          placeholder="Détails de la tâche (200 caractères maximum)..."
+          class="w-full px-3 py-2 bg-white dark:bg-slate-800 border rounded-lg text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 transition"
+          [ngClass]="{
+            'border-red-500 focus:ring-red-200 dark:focus:ring-red-900': isFieldInvalid('description'),
+            'border-emerald-500 focus:ring-emerald-200 dark:focus:ring-emerald-900': isFieldValid('description'),
+            'border-gray-300 dark:border-slate-700 focus:ring-blue-200 dark:focus:ring-blue-900 focus:border-blue-500': !isFieldInvalid('description') && !isFieldValid('description')
+          }"
+        ></textarea>
+        @if (isFieldInvalid('description') && descriptionCtrl.errors?.['maxlength']) {
+          <p class="text-xs text-red-600 dark:text-red-400">La description ne doit pas dépasser 200 caractères.</p>
+        }
+      </div>
+
+      <!-- Priorité & Statut -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1">
+          <label for="task-priority" class="block text-xs font-semibold text-gray-700 dark:text-slate-200">
+            Priorité <span class="text-red-500">*</span>
+          </label>
+          <select
+            id="task-priority"
+            formControlName="priority"
+            class="w-full px-3 py-2 bg-white dark:bg-slate-800 border rounded-lg text-sm text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 transition"
+            [ngClass]="{
+              'border-red-500 focus:ring-red-200 dark:focus:ring-red-900': isFieldInvalid('priority'),
+              'border-emerald-500 focus:ring-emerald-200 dark:focus:ring-emerald-900': isFieldValid('priority'),
+              'border-gray-300 dark:border-slate-700 focus:ring-blue-200 dark:focus:ring-blue-900 focus:border-blue-500': !isFieldInvalid('priority') && !isFieldValid('priority')
+            }"
+          >
+            @for (priority of priorities; track priority) {
+              <option [value]="priority">{{ priority }}</option>
+            }
+          </select>
+          @if (isFieldInvalid('priority')) {
+            <p class="text-xs text-red-600 dark:text-red-400">La priorité est obligatoire.</p>
+          }
+        </div>
+
+        <div class="space-y-1">
+          <label for="task-status" class="block text-xs font-semibold text-gray-700 dark:text-slate-200">
+            Statut <span class="text-red-500">*</span>
+          </label>
+          <select
+            id="task-status"
+            formControlName="status"
+            class="w-full px-3 py-2 bg-white dark:bg-slate-800 border rounded-lg text-sm text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 transition"
+            [ngClass]="{
+              'border-red-500 focus:ring-red-200 dark:focus:ring-red-900': isFieldInvalid('status'),
+              'border-emerald-500 focus:ring-emerald-200 dark:focus:ring-emerald-900': isFieldValid('status'),
+              'border-gray-300 dark:border-slate-700 focus:ring-blue-200 dark:focus:ring-blue-900 focus:border-blue-500': !isFieldInvalid('status') && !isFieldValid('status')
+            }"
+          >
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+          @if (isFieldInvalid('status')) {
+            <p class="text-xs text-red-600 dark:text-red-400">Le statut est obligatoire.</p>
+          }
+        </div>
+      </div>
+
+      <!-- Date d'échéance & Utilisateur assigné -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1">
+          <label for="task-due-date" class="block text-xs font-semibold text-gray-700 dark:text-slate-200">
+            Date d’échéance <span class="text-red-500">*</span>
+          </label>
+          <input
+            id="task-due-date"
+            type="date"
+            formControlName="dueDate"
+            class="w-full px-3 py-2 bg-white dark:bg-slate-800 border rounded-lg text-sm text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 transition"
+            [ngClass]="{
+              'border-red-500 focus:ring-red-200 dark:focus:ring-red-900': isFieldInvalid('dueDate'),
+              'border-emerald-500 focus:ring-emerald-200 dark:focus:ring-emerald-900': isFieldValid('dueDate'),
+              'border-gray-300 dark:border-slate-700 focus:ring-blue-200 dark:focus:ring-blue-900 focus:border-blue-500': !isFieldInvalid('dueDate') && !isFieldValid('dueDate')
+            }"
+          />
+          @if (isFieldInvalid('dueDate')) {
+            <div class="text-xs text-red-600 dark:text-red-400 space-y-0.5">
+              @if (dueDateCtrl.errors?.['required']) {
+                <p>La date d’échéance est obligatoire.</p>
+              }
+              @if (dueDateCtrl.errors?.['pastDate']) {
+                <p>La date d’échéance doit être supérieure ou égale à aujourd’hui.</p>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="space-y-1">
+          <label for="task-assignee" class="block text-xs font-semibold text-gray-700 dark:text-slate-200">
+            Utilisateur assigné <span class="text-gray-400 dark:text-slate-500 font-normal">(facultatif)</span>
+          </label>
+          <select
+            id="task-assignee"
+            formControlName="assigneeId"
+            class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg text-sm text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-900 focus:border-blue-500 transition"
+          >
+            <option [ngValue]="null">Non assignée</option>
+            @for (user of users(); track user.id) {
+              <option [ngValue]="user.id">{{ user.name }} ({{ user.role }})</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-slate-800">
+        <button
+          type="button"
+          (click)="onCancel()"
+          [disabled]="saving()"
+          class="px-4 py-2 text-xs font-medium text-gray-700 dark:text-slate-200 bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 rounded-lg transition cursor-pointer disabled:opacity-50"
+        >
+          Annuler
+        </button>
+
+        <button
+          type="submit"
+          [disabled]="taskForm.invalid || saving()"
+          class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition cursor-pointer disabled:bg-blue-300 dark:disabled:bg-blue-900/60 disabled:cursor-not-allowed"
+        >
+          @if (saving()) {
+            <span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+            <span>Enregistrement...</span>
+          } @else {
+            <span>{{ isEditMode() ? 'Modifier la tâche' : 'Ajouter la tâche' }}</span>
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

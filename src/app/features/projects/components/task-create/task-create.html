@@ -1,0 +1,8 @@
+<app-task-form
+  [projectName]="projectName()"
+  [taskToEdit]="null"
+  [saving]="saving()"
+  [errorMessage]="errorMessage()"
+  (saveTask)="onSaveTask($event)"
+  (cancelForm)="onCancel()"
+></app-task-form>

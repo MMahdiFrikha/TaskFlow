@@ -1,8 +1,11 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Project, ProjectStatus } from '../../models/project.model';
-import { TaskPriority, TaskStatus } from '../../models/task.model';
+import { TaskPriority } from '../../models/task.model';
 import { User } from '../../../users/models/user.model';
+import { FavoritesService } from '../../../../core/services/favorites.service';
+import { NotificationService } from '../../../../core/services/notification.service';
 import { TaskList, TaskStatusChangeEvent } from '../task-list/task-list';
 
 export type TaskStatusFilter = 'all' | 'En cours' | 'Terminé';
@@ -19,16 +22,20 @@ export interface ProjectTaskDeleteEvent {
 @Component({
   selector: 'app-project-card',
   standalone: true,
-  imports: [CommonModule, TaskList],
+  imports: [CommonModule, RouterLink, TaskList],
   templateUrl: './project-card.html',
   styleUrl: './project-card.css'
 })
 export class ProjectCard {
+  readonly favoritesService = inject(FavoritesService);
+  private notificationService = inject(NotificationService);
+
   project = input.required<Project>();
   users = input<User[]>([]);
   taskStatusFilter = input<TaskStatusFilter>('all');
 
   projectSelected = output<Project>();
+  projectDeleted = output<number>();
   taskStatusChange = output<ProjectTaskStatusChangeEvent>();
   taskDelete = output<ProjectTaskDeleteEvent>();
 
@@ -87,16 +94,30 @@ export class ProjectCard {
   getStatusBadgeClass(status: ProjectStatus): string {
     switch (status) {
       case 'Terminé':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        return 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
       case 'En cours':
-        return 'bg-blue-50 text-blue-700 border-blue-200';
+        return 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800';
       case 'En attente':
-        return 'bg-amber-50 text-amber-700 border-amber-200';
+        return 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800';
     }
+  }
+
+  toggleFavorite(): void {
+    const current = this.project();
+    this.favoritesService.toggle(current.id);
+    const added = this.favoritesService.isFavorite(current.id);
+    this.notificationService.show(
+      added ? `« ${current.name} » ajouté aux favoris.` : `« ${current.name} » retiré des favoris.`,
+      () => this.favoritesService.toggle(current.id)
+    );
   }
 
   selectProject(): void {
     this.projectSelected.emit(this.project());
+  }
+
+  deleteProject(): void {
+    this.projectDeleted.emit(this.project().id);
   }
 
   onTaskStatusChange(event: TaskStatusChangeEvent): void {
